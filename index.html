@@ -1,25 +1,39 @@
 <!DOCTYPE html>
 <html lang="hy">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>DAVIT AI</title>
-  <style>
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      background: #101827;
-      color: white;
-      text-align: center;
-      padding: 70px 20px;
-    }
-    h1 { font-size: 42px; }
-    p { color: #b8c5d8; font-size: 18px; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DAVIT AI</title>
+<style>
+body{margin:0;background:#101827;color:white;font-family:Arial;text-align:center;padding:35px 15px}
+h1{font-size:38px;color:#62d5ff}
+p{color:#cbd5e1}
+.chat{max-width:450px;margin:35px auto;background:#1e293b;padding:20px;border-radius:16px}
+#messages{height:220px;overflow:auto;text-align:left;background:#0f172a;padding:12px;border-radius:10px}
+input{width:65%;padding:12px;border:0;border-radius:8px;margin-top:12px}
+button{padding:12px;background:#0ea5e9;color:white;border:0;border-radius:8px}
+</style>
 </head>
 <body>
-  <h1>DAVIT AI</h1>
-  <p>Smart Business Platform</p>
-  <p>Արհեստական բանականություն՝ քո բիզնեսի համար։</p>
+<h1>DAVIT AI</h1>
+<p>Smart Business Platform</p>
+<p>Արհեստական բանականություն՝ քո բիզնեսի համար։</p>
+<div class="chat">
+<h2>Խոսել DAVIT AI-ի հետ</h2>
+<div id="messages">Բարև։ Ես DAVIT AI-ն եմ։ Ինչո՞վ կարող եմ օգնել։</div>
+<input id="msg" placeholder="Գրիր հաղորդագրություն">
+<button onclick="send()">Ուղարկել</button>
+</div>
+<script>
+function send(){
+let input=document.getElementById('msg');
+let box=document.getElementById('messages');
+if(!input.value.trim())return;
+box.innerHTML += '<p>Դու՝ '+input.value.replace(/</g,'&lt;')+'</p>';
+box.innerHTML += '<p>DAVIT AI՝ Շնորհակալություն։ Շուտով կկարողանամ պատասխանել։</p>';
+input.value='';
+box.scrollTop=box.scrollHeight;
+}
+</script>
 </body>
 </html>
